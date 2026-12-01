@@ -70,22 +70,29 @@ tr.cust-first td{border-top:2px solid var(--line)}
 .t-新出貨{color:var(--irr);background:var(--irr-bg)}
 .neg{color:var(--late)} .pos{color:var(--ok)}
 @media (max-width:600px){
-  #repTbl th,#repTbl td,#custTbl th,#custTbl td{padding:7px 5px;font-size:13px}
-  #repTbl th:first-child,#repTbl td:first-child,#custTbl th:first-child,#custTbl td:first-child{padding-left:9px}
-  #repTbl th:last-child,#repTbl td:last-child,#custTbl th:last-child,#custTbl td:last-child{padding-right:9px}
-  #custTbl td:first-child{white-space:normal;min-width:6.5em}
-  #custTbl td.num,#custTbl th.num{font-size:12px;padding-left:3px;padding-right:3px}
-  tr.item td{font-size:12px} tr.item td:first-child{padding-left:22px}
+  #repTbl th,#repTbl td,#repTbl th,#repTbl td{padding:7px 5px;font-size:13px}
+  #repTbl th:first-child,#repTbl td:first-child,#repTbl th:first-child,#repTbl td:first-child{padding-left:9px}
+  #repTbl th:last-child,#repTbl td:last-child,#repTbl th:last-child,#repTbl td:last-child{padding-right:9px}
+  #repTbl td:first-child{white-space:normal;min-width:6.5em}
+  #repTbl td.num,#repTbl th.num{font-size:12px;padding-left:3px;padding-right:3px}
+  tr.item td{font-size:12px} tr.cust td:first-child{padding-left:18px} tr.item td:first-child{padding-left:32px}
   .tag{font-size:11px;padding:0 6px;margin-left:4px}
 }
-tr.grp td{font-weight:700;background:var(--paper);border-top:2px solid var(--line)}
+tr.rep{cursor:pointer}
+tr.rep td{font-weight:500}
+tr.rep:hover td{background:var(--paper)}
+tr.rep:focus-visible{outline:2px solid var(--warn);outline-offset:-2px}
+tr.rep td:first-child::before{content:"▸";display:inline-block;width:14px;color:var(--ink-2);font-size:12px}
+tr.rep[aria-expanded="true"] td{background:var(--paper);font-weight:700}
+tr.rep[aria-expanded="true"] td:first-child::before{content:"▾"}
 tr.cust{cursor:pointer}
 tr.cust:hover td{background:var(--paper)}
 tr.cust:focus-visible{outline:2px solid var(--warn);outline-offset:-2px}
 tr.cust td:first-child::before{content:"▸";display:inline-block;width:14px;color:var(--ink-2);font-size:12px}
 tr.cust[aria-expanded="true"] td:first-child::before{content:"▾"}
 tr.item td{font-size:13px;color:var(--ink-2);padding-top:5px;padding-bottom:5px}
-tr.item td:first-child{padding-left:36px}
+tr.cust td:first-child{padding-left:26px}
+tr.item td:first-child{padding-left:48px}
 .unit{font-size:12px;color:var(--ink-2);margin-left:2px}
 footer{margin-top:48px;color:var(--ink-2);font-size:13px;max-width:76ch}
 footer p{margin:0 0 6px}
@@ -112,14 +119,8 @@ footer p{margin:0 0 6px}
 
   <section>
     <h2><span class="no">3</span>各業務本週業績</h2>
+    <p class="sub" id="repLead"></p>
     <div class="scroll"><table id="repTbl"></table></div>
-  </section>
-
-  <section>
-    <h2><span class="no">4</span>交易客戶列示</h2>
-    <p class="sub" id="custLead"></p>
-    <nav class="filters" id="repFilter" aria-label="依業務篩選"></nav>
-    <div class="scroll"><table id="custTbl"></table></div>
   </section>
 
   <footer id="foot"></footer>
@@ -128,7 +129,6 @@ footer p{margin:0 0 6px}
 <script>
 const DATA = {"ref": "2026/11/27", "head": {"tw": 683265.0, "lw": 885388.0, "tw_range": "11/22–11/28", "lw_range": "11/15–11/21", "pm": 7371245.0, "pm_label": "10月", "mtd": 6424869.0, "mtd_range": "11/01–11/27", "m_label": "11月", "ly_month": 20944675.0, "ly_label": "2025年11月", "target": 20944675.0, "target_basis": "去年11月全月", "days_passed": 27, "days_in_month": 30}, "reps": [{"rep": "楊正國", "s0": 615809, "s1": 479529, "n0": 11, "n1": 9, "diff": -136280}, {"rep": "邱意涵", "s0": 36773, "s1": 129911, "n0": 2, "n1": 3, "diff": 93138}, {"rep": "陳彥竹", "s0": 170000, "s1": 28665, "n0": 1, "n1": 1, "diff": -141335}, {"rep": "呂紀萱", "s0": 3415, "s1": 23090, "n0": 2, "n1": 3, "diff": 19675}, {"rep": "呂家妤", "s0": 46828, "s1": 19774, "n0": 1, "n1": 3, "diff": -27054}, {"rep": "呂友助", "s0": 12563, "s1": 2296, "n0": 2, "n1": 2, "diff": -10267}], "custs": [{"rep": "楊正國", "c": "台灣善商", "s0": 174300, "s1": 149700, "diff": -24600, "status": "下滑", "first": false, "last": "2026/11/13", "items": [{"item": "大目鮪魚赤身切板(40上)", "unit": "公斤", "q0": 190.0, "q1": 170.0, "s0": 131100, "s1": 117300, "diff": -13800}, {"item": "長鰭鮪LOIN", "unit": "公斤", "q0": 120.0, "q1": 90.0, "s0": 43200, "s1": 32400, "diff": -10800}]}, {"rep": "楊正國", "c": "佳鮮國際", "s0": 0, "s1": 120330, "diff": 120330, "status": "新出貨", "first": false, "last": "2026/10/13", "items": [{"item": "花魚一夜干400/450(尾)", "unit": "包", "q0": 0.0, "q1": 600.0, "s0": 0, "s1": 60480, "diff": 60480}, {"item": "魷魚一夜干(240-280 G)", "unit": "尾", "q0": 0.0, "q1": 600.0, "s0": 0, "s1": 59850, "diff": 59850}]}, {"rep": "楊正國", "c": "那波麗士(合點壽司)", "s0": 109415, "s1": 94030, "diff": -15385, "status": "下滑", "first": false, "last": "2026/11/13", "items": [{"item": "大目鮪魚赤身切板", "unit": "公斤", "q0": 100.0, "q1": 100.0, "s0": 68000, "s1": 68000, "diff": 0}, {"item": "生食級鮪魚泥", "unit": "公斤", "q0": 22.0, "q1": 16.0, "s0": 15180, "s1": 11040, "diff": -4140}, {"item": "燒海苔對切", "unit": "包", "q0": 15.0, "q1": 12.0, "s0": 7050, "s1": 5640, "diff": -1410}, {"item": "8切燒海苔", "unit": "包", "q0": 21.0, "q1": 10.0, "s0": 10185, "s1": 4850, "diff": -5335}, {"item": "長鰭鮪腹肉", "unit": "公斤", "q0": 20.0, "q1": 10.0, "s0": 9000, "s1": 4500, "diff": -4500}]}, {"rep": "楊正國", "c": "海鉅國際", "s0": 133910, "s1": 46920, "diff": -86990, "status": "下滑", "first": false, "last": "2026/11/09", "items": [{"item": "鮪魚碎肉", "unit": "公斤", "q0": 0.0, "q1": 510.0, "s0": 0, "s1": 46920, "diff": 46920}, {"item": "馬加舅", "unit": "公斤", "q0": 1913.0, "q1": 0.0, "s0": 133910, "s1": 0, "diff": -133910}]}, {"rep": "楊正國", "c": "零售", "s0": 32410, "s1": 30900, "diff": -1510, "status": "下滑", "first": false, "last": "2026/11/13", "items": [{"item": "白鯧900/1000", "unit": "公斤", "q0": 20.0, "q1": 20.0, "s0": 21400, "s1": 21400, "diff": 0}, {"item": "鮭魚切片", "unit": "公斤", "q0": 6.0, "q1": 12.0, "s0": 2800, "s1": 5600, "diff": 2800}, {"item": "生白蝦50/60", "unit": "盒", "q0": 12.0, "q1": 12.0, "s0": 2400, "s1": 2400, "diff": 0}, {"item": "薄鹽鯖魚切片4L", "unit": "公斤", "q0": 0.0, "q1": 4.0, "s0": 0, "s1": 1500, "diff": 1500}, {"item": "黃肌LOIN", "unit": "公斤", "q0": 11.62, "q1": 0.0, "s0": 5810, "s1": 0, "diff": -5810}]}, {"rep": "楊正國", "c": "沐陞", "s0": 13200, "s1": 17791, "diff": 4591, "status": "成長", "first": false, "last": "2026/11/12", "items": [{"item": "南方黑鮪赤身", "unit": "公斤", "q0": 20.0, "q1": 17.0, "s0": 13200, "s1": 10891, "diff": -2309}, {"item": "黑鮪大腹肉", "unit": "公斤", "q0": 0.0, "q1": 3.0, "s0": 0, "s1": 6900, "diff": 6900}]}, {"rep": "楊正國", "c": "大富開發", "s0": 0, "s1": 11840, "diff": 11840, "status": "新出貨", "first": false, "last": "2026/11/13", "items": [{"item": "去皮鰹魚", "unit": "公斤", "q0": 0.0, "q1": 9.0, "s0": 0, "s1": 6840, "diff": 6840}, {"item": "炙燒鰹魚", "unit": "公斤", "q0": 0.0, "q1": 10.0, "s0": 0, "s1": 5000, "diff": 5000}]}, {"rep": "楊正國", "c": "天海漁業", "s0": 0, "s1": 4500, "diff": 4500, "status": "新出貨", "first": false, "last": "2026/11/12", "items": [{"item": "薄鹽鯖魚切片4L", "unit": "公斤", "q0": 0.0, "q1": 12.0, "s0": 0, "s1": 4500, "diff": 4500}]}, {"rep": "楊正國", "c": "君臨商行", "s0": 1407, "s1": 3518, "diff": 2111, "status": "成長", "first": false, "last": "2026/11/12", "items": [{"item": "B生凍櫻花蝦", "unit": "公斤", "q0": 2.0, "q1": 5.0, "s0": 1407, "s1": 3518, "diff": 2111}]}, {"rep": "楊正國", "c": "東大興食品", "s0": 75600, "s1": 0, "diff": -75600, "status": "停單", "first": false, "last": "2026/11/10", "items": [{"item": "鮪魚碎肉", "unit": "公斤", "q0": 720.0, "q1": 0.0, "s0": 75600, "s1": 0, "diff": -75600}]}, {"rep": "楊正國", "c": "菄海實業", "s0": 45000, "s1": 0, "diff": -45000, "status": "停單", "first": false, "last": "2026/10/15", "items": [{"item": "鮪魚碎肉", "unit": "公斤", "q0": 500.0, "q1": 0.0, "s0": 45000, "s1": 0, "diff": -45000}]}, {"rep": "楊正國", "c": "順漾水產", "s0": 17017, "s1": 0, "diff": -17017, "status": "停單", "first": false, "last": "2026/10/01", "items": [{"item": "石喬無頭5下", "unit": "公斤", "q0": 119.0, "q1": 0.0, "s0": 17017, "s1": 0, "diff": -17017}]}, {"rep": "楊正國", "c": "載運鮮商行", "s0": 6800, "s1": 0, "diff": -6800, "status": "停單", "first": false, "last": "2026/09/10", "items": [{"item": "大目鮪魚赤身切板", "unit": "公斤", "q0": 10.0, "q1": 0.0, "s0": 6800, "s1": 0, "diff": -6800}]}, {"rep": "楊正國", "c": "阿官國際餐飲", "s0": 6750, "s1": 0, "diff": -6750, "status": "停單", "first": false, "last": "2026/08/19", "items": [{"item": "B生凍櫻花蝦", "unit": "公斤", "q0": 9.0, "q1": 0.0, "s0": 6750, "s1": 0, "diff": -6750}]}, {"rep": "邱意涵", "c": "台灣西原商會", "s0": 30000, "s1": 64180, "diff": 34180, "status": "成長", "first": false, "last": "2026/11/05", "items": [{"item": "黑鮪大腹肉", "unit": "公斤", "q0": 0.0, "q1": 10.0, "s0": 0, "s1": 23000, "diff": 23000}, {"item": "黑鮪中腹肉", "unit": "公斤", "q0": 5.0, "q1": 10.2, "s0": 10500, "s1": 21420, "diff": 10920}, {"item": "黑鮪赤身", "unit": "公斤", "q0": 15.0, "q1": 15.2, "s0": 19500, "s1": 19760, "diff": 260}]}, {"rep": "邱意涵", "c": "東西國際貿易", "s0": 0, "s1": 58958, "diff": 58958, "status": "新出貨", "first": false, "last": "2026/11/04", "items": [{"item": "黑鮪中腹肉", "unit": "公斤", "q0": 0.0, "q1": 20.5, "s0": 0, "s1": 18061, "diff": 18061}, {"item": "黑鮪大腹肉", "unit": "公斤", "q0": 0.0, "q1": 18.3, "s0": 0, "s1": 16122, "diff": 16122}, {"item": "黑鮪赤身", "unit": "公斤", "q0": 0.0, "q1": 18.1, "s0": 0, "s1": 15946, "diff": 15946}, {"item": "鮭魚菲力", "unit": "公斤", "q0": 0.0, "q1": 27.0, "s0": 0, "s1": 8829, "diff": 8829}]}, {"rep": "邱意涵", "c": "偉儒國際", "s0": 6773, "s1": 6773, "diff": 0, "status": "持平", "first": false, "last": "2026/10/13", "items": [{"item": "B生凍櫻花蝦", "unit": "公斤", "q0": 10.0, "q1": 10.0, "s0": 6773, "s1": 6773, "diff": 0}]}, {"rep": "陳彥竹", "c": "零售", "s0": 0, "s1": 28665, "diff": 28665, "status": "新出貨", "first": false, "last": "2026/11/13", "items": [{"item": "圓鱈15/20", "unit": "公斤", "q0": 0.0, "q1": 16.38, "s0": 0, "s1": 28665, "diff": 28665}]}, {"rep": "陳彥竹", "c": "湧鮮國際", "s0": 170000, "s1": 0, "diff": -170000, "status": "停單", "first": false, "last": "2026/09/17", "items": [{"item": "鮪魚碎肉", "unit": "公斤", "q0": 2000.0, "q1": 0.0, "s0": 170000, "s1": 0, "diff": -170000}]}, {"rep": "呂紀萱", "c": "品臻國際行銷", "s0": 0, "s1": 18900, "diff": 18900, "status": "新出貨", "first": false, "last": "2026/11/06", "items": [{"item": "魚樂薯條(辣味)", "unit": "包", "q0": 0.0, "q1": 108.0, "s0": 0, "s1": 8100, "diff": 8100}, {"item": "魚樂薯條(原味)", "unit": "包", "q0": 0.0, "q1": 72.0, "s0": 0, "s1": 5400, "diff": 5400}, {"item": "魚樂薯條-土魠(原味)", "unit": "包", "q0": 0.0, "q1": 72.0, "s0": 0, "s1": 5400, "diff": 5400}]}, {"rep": "呂紀萱", "c": "正洋電商", "s0": 2610, "s1": 2440, "diff": -170, "status": "下滑", "first": false, "last": "2026/11/12", "items": [{"item": "鮭魚鬆", "unit": "罐", "q0": 0.0, "q1": 6.0, "s0": 0, "s1": 620, "diff": 620}, {"item": "魚樂薯條(辣味)", "unit": "包", "q0": 4.0, "q1": 3.0, "s0": 640, "s1": 480, "diff": -160}, {"item": "魚樂薯條-土魠(原味)", "unit": "包", "q0": 4.0, "q1": 3.0, "s0": 640, "s1": 480, "diff": -160}, {"item": "魚樂薯條(原味)", "unit": "包", "q0": 4.0, "q1": 2.0, "s0": 640, "s1": 320, "diff": -320}, {"item": "魚樂櫻花蝦餅", "unit": "包", "q0": 3.0, "q1": 2.0, "s0": 450, "s1": 300, "diff": -150}, {"item": "魚鬆捲心酥", "unit": "隻", "q0": 20.0, "q1": 10.0, "s0": 240, "s1": 240, "diff": 0}]}, {"rep": "呂紀萱", "c": "零售", "s0": 805, "s1": 1750, "diff": 945, "status": "成長", "first": false, "last": "2026/11/13", "items": [{"item": "B生凍櫻花蝦", "unit": "公斤", "q0": 0.0, "q1": 2.0, "s0": 0, "s1": 1500, "diff": 1500}, {"item": "魚樂薯條(原味)", "unit": "包", "q0": 0.0, "q1": 2.0, "s0": 0, "s1": 130, "diff": 130}, {"item": "魚樂櫻花蝦餅", "unit": "包", "q0": 0.0, "q1": 2.0, "s0": 0, "s1": 120, "diff": 120}, {"item": "魚樂薯條-土魠(原味)", "unit": "包", "q0": 5.0, "q1": 0.0, "s0": 350, "s1": 0, "diff": -350}, {"item": "魚樂薯條(辣味)", "unit": "包", "q0": 5.0, "q1": 0.0, "s0": 325, "s1": 0, "diff": -325}, {"item": "魚鬆捲心酥", "unit": "隻", "q0": 10.0, "q1": 0.0, "s0": 130, "s1": 0, "diff": -130}]}, {"rep": "呂家妤", "c": "金有福國際", "s0": 0, "s1": 17434, "diff": 17434, "status": "新出貨", "first": false, "last": "2026/11/12", "items": [{"item": "龍蝦尾 4oz", "unit": "公斤", "q0": 0.0, "q1": 9.08, "s0": 0, "s1": 17434, "diff": 17434}]}, {"rep": "呂家妤", "c": "零售", "s0": 46828, "s1": 2340, "diff": -44488, "status": "下滑", "first": false, "last": "2026/11/13", "items": [{"item": "和牛肋眼A5", "unit": "公斤", "q0": 0.0, "q1": 0.72, "s0": 0, "s1": 2340, "diff": 2340}, {"item": "圓鱈10/15", "unit": "公斤", "q0": 11.65, "q1": 0.0, "s0": 20388, "s1": 0, "diff": -20388}, {"item": "生白蝦40/50", "unit": "盒", "q0": 40.0, "q1": 0.0, "s0": 9000, "s1": 0, "diff": -9000}, {"item": "鬼頭刀塊肉", "unit": "公斤", "q0": 50.0, "q1": 0.0, "s0": 9000, "s1": 0, "diff": -9000}, {"item": "草蝦 5P", "unit": "盒", "q0": 12.0, "q1": 0.0, "s0": 3600, "s1": 0, "diff": -3600}, {"item": "魚樂櫻花蝦餅", "unit": "包", "q0": 24.0, "q1": 0.0, "s0": 2400, "s1": 0, "diff": -2400}, {"item": "魚樂薯條(原味)", "unit": "包", "q0": 20.0, "q1": 0.0, "s0": 1300, "s1": 0, "diff": -1300}, {"item": "魚樂薯條(辣味)", "unit": "包", "q0": 10.0, "q1": 0.0, "s0": 650, "s1": 0, "diff": -650}, {"item": "半殼淡菜", "unit": "盒", "q0": 2.0, "q1": 0.0, "s0": 490, "s1": 0, "diff": -490}]}, {"rep": "呂家妤", "c": "在蒂", "s0": 0, "s1": 0, "diff": 0, "status": "新出貨", "first": false, "last": "2026/10/31", "items": [{"item": "魚樂櫻花蝦餅", "unit": "包", "q0": 0.0, "q1": 172.0, "s0": 0, "s1": 0, "diff": 0}, {"item": "魚樂薯條(原味)", "unit": "包", "q0": 0.0, "q1": 173.0, "s0": 0, "s1": 0, "diff": 0}, {"item": "魚樂薯條(辣味)", "unit": "包", "q0": 0.0, "q1": 170.0, "s0": 0, "s1": 0, "diff": 0}, {"item": "魚樂薯條-土魠(原味)", "unit": "包", "q0": 0.0, "q1": 172.0, "s0": 0, "s1": 0, "diff": 0}]}, {"rep": "呂友助", "c": "呂友助", "s0": 8890, "s1": 2296, "diff": -6594, "status": "下滑", "first": false, "last": "2026/10/31", "items": [{"item": "和牛肋眼A5", "unit": "公斤", "q0": 2.5, "q1": 0.82, "s0": 7000, "s1": 2296, "diff": -4704}, {"item": "圓鱈15/20", "unit": "公斤", "q0": 1.4, "q1": 0.0, "s0": 1890, "s1": 0, "diff": -1890}]}, {"rep": "呂友助", "c": "辦公經費", "s0": 3673, "s1": 0, "diff": -3673, "status": "下滑", "first": false, "last": "2026/11/10", "items": [{"item": "鮭魚鬆", "unit": "罐", "q0": 17.0, "q1": 2.0, "s0": 874, "s1": 0, "diff": -874}, {"item": "海苔芝麻鮪魚鬆", "unit": "罐", "q0": 17.0, "q1": 2.0, "s0": 874, "s1": 0, "diff": -874}, {"item": "魚鬆捲心酥", "unit": "隻", "q0": 102.0, "q1": 12.0, "s0": 694, "s1": 0, "diff": -694}, {"item": "魚樂薯條(原味)", "unit": "包", "q0": 18.0, "q1": 0.0, "s0": 586, "s1": 0, "diff": -586}, {"item": "魚樂薯條(辣味)", "unit": "包", "q0": 18.0, "q1": 0.0, "s0": 586, "s1": 0, "diff": -586}, {"item": "魚樂櫻花蝦餅", "unit": "包", "q0": 6.0, "q1": 4.0, "s0": 59, "s1": 0, "diff": -59}, {"item": "鮪魚碎肉", "unit": "公斤", "q0": 1.84, "q1": 0.0, "s0": 0, "s1": 0, "diff": 0}]}], "cust_lw": 17, "cust_tw": 18};
 const H = DATA.head;
-let rep = "全部";
 const open = new Set();
 
 const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -164,57 +164,46 @@ function renderHead(){
 const sum = (l,k) => l.reduce((a,x)=>a+x[k],0);
 const stTag = r => r.status === "新出貨" ? tag(r.first ? "首次交易" : "新出貨") : r.status === "持平" ? "" : tag(r.status);
 
+const openRep = new Set();
 function renderReps(){
-  const R = DATA.reps;
-  let h = `<thead><tr><th>業務</th><th class="num">本週業績</th><th class="num">上週業績</th><th class="num">差異金額</th><th class="num">變化量%</th></tr></thead><tbody>`;
-  R.forEach(r => h += `<tr><td>${esc(r.rep)}</td><td class="num">${yuan(r.s1)}</td><td class="num">${yuan(r.s0)}</td>
-    <td class="num">${sgn(r.diff)}</td><td class="num">${chg(pctTxt(r.s1,r.s0))}</td></tr>`);
-  const s1 = sum(R,"s1"), s0 = sum(R,"s0");
-  h += `<tr class="total"><td>合計</td><td class="num">${yuan(s1)}</td><td class="num">${yuan(s0)}</td><td class="num">${sgn(s1-s0)}</td><td class="num">${chg(pctTxt(s1,s0))}</td></tr></tbody>`;
-  document.getElementById("repTbl").innerHTML = h;
-}
-
-function renderCust(){
-  const all = DATA.custs;
-  document.getElementById("custLead").innerHTML =
-    `本週或上週有交易的客戶。本週有交易 <strong>${DATA.cust_tw}</strong> 家，上週 <strong>${DATA.cust_lw}</strong> 家。點選客戶可展開品項。`;
-  const f = document.getElementById("repFilter");
-  f.innerHTML = ["全部",...DATA.reps.map(r=>r.rep)].map(p => `<button type="button" aria-pressed="${p===rep}" data-rep="${esc(p)}">${esc(p)}</button>`).join("");
-  f.onclick = e => { const b = e.target.closest("button"); if(!b) return; rep = b.dataset.rep; renderCust(); };
-
-  const reps = rep === "全部" ? DATA.reps.map(r=>r.rep) : [rep];
-  let h = `<thead><tr><th>客戶</th><th class="num">本週</th><th class="num">上週</th><th class="num">差異金額</th><th class="num">變化量%</th></tr></thead><tbody>`;
-  reps.forEach(p => {
-    const rows = all.filter(r => r.rep === p);
-    const s1 = sum(rows,"s1"), s0 = sum(rows,"s0");
-    h += `<tr class="grp"><td>${esc(p)}（${rows.length} 家）</td><td class="num">${yuan(s1)}</td><td class="num">${yuan(s0)}</td><td class="num">${sgn(s1-s0)}</td><td class="num">${chg(pctTxt(s1,s0))}</td></tr>`;
-    rows.forEach(r => {
-      const k = r.rep + "|" + r.c, ex = open.has(k);
-      h += `<tr class="cust" tabindex="0" role="button" aria-expanded="${ex}" data-k="${esc(k)}"><td>${esc(r.c)}${stTag(r)}</td>
-        <td class="num">${yuan(r.s1)}</td><td class="num">${yuan(r.s0)}</td><td class="num">${sgn(r.diff)}</td><td class="num">${chg(pctTxt(r.s1,r.s0))}</td></tr>`;
-      if (ex) r.items.forEach(x => h += `<tr class="item"><td>${esc(x.item)}<br><small>本週 ${x.q1?num(x.q1):"—"}<span class="unit">${esc(x.unit)}</span>／上週 ${x.q0?num(x.q0):"—"}<span class="unit">${esc(x.unit)}</span></small></td>
-        <td class="num">${yuan(x.s1)}</td><td class="num">${yuan(x.s0)}</td><td class="num">${sgn(x.diff)}</td><td class="num">${chg(pctTxt(x.s1,x.s0))}</td></tr>`);
+  const R = DATA.reps, all = DATA.custs;
+  document.getElementById("repLead").innerHTML =
+    `本週有交易客戶 <strong>${DATA.cust_tw}</strong> 家，上週 <strong>${DATA.cust_lw}</strong> 家。點選業務可展開交易客戶，再點客戶可展開品項。`;
+  const pct = (a,b) => chg(pctTxt(a,b));
+  let h = `<thead><tr><th>業務／客戶</th><th class="num">本週業績</th><th class="num">上週業績</th><th class="num">差異金額</th><th class="num">變化量%</th></tr></thead><tbody>`;
+  R.forEach(r => {
+    const exR = openRep.has(r.rep), rows = all.filter(c => c.rep === r.rep);
+    h += `<tr class="rep" tabindex="0" role="button" aria-expanded="${exR}" data-rep="${esc(r.rep)}"><td>${esc(r.rep)}${exR?`（${rows.length} 家）`:""}</td>
+      <td class="num">${yuan(r.s1)}</td><td class="num">${yuan(r.s0)}</td><td class="num">${sgn(r.diff)}</td><td class="num">${pct(r.s1,r.s0)}</td></tr>`;
+    if (!exR) return;
+    rows.forEach(c => {
+      const k = c.rep + "|" + c.c, ex = open.has(k);
+      h += `<tr class="cust" tabindex="0" role="button" aria-expanded="${ex}" data-k="${esc(k)}"><td>${esc(c.c)}${stTag(c)}</td>
+        <td class="num">${yuan(c.s1)}</td><td class="num">${yuan(c.s0)}</td><td class="num">${sgn(c.diff)}</td><td class="num">${pct(c.s1,c.s0)}</td></tr>`;
+      if (ex) c.items.forEach(x => h += `<tr class="item"><td>${esc(x.item)}<br><small>本週 ${x.q1?num(x.q1):"—"}<span class="unit">${esc(x.unit)}</span>／上週 ${x.q0?num(x.q0):"—"}<span class="unit">${esc(x.unit)}</span></small></td>
+        <td class="num">${yuan(x.s1)}</td><td class="num">${yuan(x.s0)}</td><td class="num">${sgn(x.diff)}</td><td class="num">${pct(x.s1,x.s0)}</td></tr>`);
     });
   });
-  if (rep === "全部") {
-    const s1 = sum(all,"s1"), s0 = sum(all,"s0");
-    h += `<tr class="total"><td>合計 ${all.length} 家</td><td class="num">${yuan(s1)}</td><td class="num">${yuan(s0)}</td><td class="num">${sgn(s1-s0)}</td><td class="num">${chg(pctTxt(s1,s0))}</td></tr>`;
-  }
-  const t = document.getElementById("custTbl");
-  t.innerHTML = h + "</tbody>";
-  const tog = tr => { if(!tr) return; const k = tr.dataset.k; open.has(k) ? open.delete(k) : open.add(k); renderCust(); };
-  t.onclick = e => tog(e.target.closest("tr.cust"));
-  t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(e.target.closest("tr.cust")); } };
+  const s1 = sum(R,"s1"), s0 = sum(R,"s0");
+  h += `<tr class="total"><td>合計</td><td class="num">${yuan(s1)}</td><td class="num">${yuan(s0)}</td><td class="num">${sgn(s1-s0)}</td><td class="num">${pct(s1,s0)}</td></tr></tbody>`;
+  const t = document.getElementById("repTbl"); t.innerHTML = h;
+  const act = el => {
+    const r = el.closest("tr.rep"), c = el.closest("tr.cust");
+    if (r) { const k = r.dataset.rep; openRep.has(k) ? openRep.delete(k) : openRep.add(k); renderReps(); }
+    else if (c) { const k = c.dataset.k; open.has(k) ? open.delete(k) : open.add(k); renderReps(); }
+  };
+  t.onclick = e => act(e.target);
+  t.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest("tr.rep,tr.cust")) { e.preventDefault(); act(e.target); } };
 }
 
 function renderFoot(){
   document.getElementById("foot").innerHTML = `
     <p>本週、上週為完整一週（週日～週六）；截止日為週五或週六時以該週為本週，否則取前一個完整週；本月累計為當月 1 日至截止日。完成率＝本月累計÷${esc(H.target_basis)}，進度條上的直線為時間進度。</p>
-    <p>第 3、4 段的業務依每筆交易登記的業務人員歸屬，同一客戶由不同業務開單時會分列；第 3 段合計等於第 1 段本週、上週銷售額。</p>
+    <p>第 3 段的業務依每筆交易登記的業務人員歸屬，同一客戶由不同業務開單時會分列在各業務下；合計等於第 1 段本週、上週銷售額。</p>
     <p>標籤：停單＝上週有交易、本週沒有；新出貨＝上週沒有、本週有（首次交易＝過去從未交易）；下滑、成長＝兩週都有交易。</p>`;
 }
 
-renderHead(); renderReps(); renderCust(); renderFoot();
+renderHead(); renderReps(); renderFoot();
 </script>
 </body>
 </html>
